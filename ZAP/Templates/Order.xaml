@@ -1,0 +1,27 @@
+﻿<Window x:Class="ZAP.Templates.Order"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZAP.Templates"
+        mc:Ignorable="d"
+        Icon="/Icon.ico"
+        WindowState="Maximized"
+        Title="Заказ" Height="720" Width="1280" MinHeight="720" MinWidth="1280">
+    <Grid>
+        <Border Height="Auto" Width="900" Background="#DADADA">
+            <StackPanel>
+                <TextBlock Text="Клиент" FontSize="18" Margin="20 30 20 0"/>
+                <ComboBox x:Name="ClientComboBox" Text="Клиент" VerticalContentAlignment="Center" FontSize="24" Margin="20 10 20 0"/>
+                <TextBlock Text="Оплата" FontSize="18" Margin="20 10 20 0"/>
+                <ComboBox x:Name="PaymentComboBox" Text="Способы оплаты" VerticalContentAlignment="Center" FontSize="24" Margin="20 10 20 0"/>
+                <StackPanel Orientation="Horizontal" Margin="20 10 0 0">
+                    <Button Style="{DynamicResource ButtonStyle0}" Content="Сохранить" HorizontalAlignment="Left" Height="48" Width="220" Click="Save_Click"/>
+                    <TextBlock Text="Сумма: " HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" Margin="10 0 0 0"/>
+                    <TextBlock x:Name="TotalText" Text="число" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="24" FontWeight="Bold"/>
+                </StackPanel>
+                <Button Style="{DynamicResource ButtonStyle0}" Content="Отмена" HorizontalAlignment="Left" Height="48" Width="220" Click="Cancel_Click" Margin="20 10 0 0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

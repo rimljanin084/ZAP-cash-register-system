@@ -1,0 +1,50 @@
+﻿<Window x:Class="ZAP.Templates.MenuList"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZAP.Templates"
+        mc:Ignorable="d"
+        Icon="/Icon.ico"
+        WindowState="Maximized"
+        Title="Управление меню" Height="720" Width="1280" MinHeight="720" MinWidth="1280">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="108"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Border Background="#DADADA" Height="Auto" Width="900">
+                <ListBox x:Name="menuAdminList" HorizontalAlignment="Center" Background="#DADADA">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#FFFFFF" Height="210" Width="845" BorderBrush="#9050FF" BorderThickness="4" CornerRadius="12">
+                                <Grid>
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16 16 0 0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding CategoryDisplay}" FontSize="20" Margin="0 0 0 10"/>
+                                            <TextBlock Text=" | " FontSize="20" Margin="0 0 0 10"/>
+                                            <TextBlock Text="{Binding Name}"  FontSize="20" Margin="0 0 0 10"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Price}" FontSize="20" Margin="0 0 0 10"/>
+                                        <TextBlock Text="{Binding ImagePath}" FontSize="20"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 12 12">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 12 12">
+                                            <Button Style="{DynamicResource ButtonStyle0}" Content="Редактировать" Height="58" Width="245" Margin="0 0 10 0" Click="Edit_Click" Tag="{Binding}"/>
+                                            <Button Style="{DynamicResource ButtonStyle0}" Content="Удалить" Height="58" Width="245" Click="Delete_Click" Tag="{Binding}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="1" Background="#9050FF">
+            <Button Style="{DynamicResource ButtonStyle0}" Content="Добавить" Height="58" Width="245" HorizontalAlignment="Left" Margin="25 0 0 0" Click="Add_Click"/>
+            <Button Style="{DynamicResource ButtonStyle0}" Content="Назад" Height="58" Width="245" HorizontalAlignment="Right" Margin="0 0 25 0" Click="Back"/>
+        </Grid>
+    </Grid>
+</Window>

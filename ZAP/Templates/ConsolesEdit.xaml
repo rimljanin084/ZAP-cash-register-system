@@ -1,0 +1,24 @@
+﻿<Window x:Class="ZAP.Templates.ConsolesEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZAP.Templates"
+        mc:Ignorable="d"
+        Icon="/Icon.ico"
+        WindowState="Maximized"
+        Title="Изменить консоли" Height="720" Width="1280" MinHeight="720" MinWidth="1280">
+    <Grid>
+        <Border Height="Auto" Width="900" Background="#DADADA">
+            <StackPanel>
+                <TextBlock Text="Название модели" FontSize="18" Margin="20 30 20 0"/>
+                <TextBox x:Name="ConsoleModelName" Style="{DynamicResource TextBoxStyle0}" VerticalContentAlignment="Center" FontSize="24" Margin="20 4 20 0"/>
+                <TextBlock Text="Цена" FontSize="18" Margin="20 10 20 0"/>
+                <TextBox x:Name="PricePerHour" Style="{DynamicResource TextBoxStyle0}" VerticalContentAlignment="Center" FontSize="24" Margin="20 4 20 0"/>
+                <Button Style="{DynamicResource ButtonStyle0}" x:Name="ConsoleImage" Content="Выбрать изображ." HorizontalAlignment="Left" Height="48" Width="220" Margin="20 10 0 0" Click="SelectImage_Click"/>
+                <Button Style="{DynamicResource ButtonStyle0}" Content="Сохранить" HorizontalAlignment="Left" Height="48" Width="220" Margin="20 10 0 0" Click="Save_Click"/>
+                <Button Style="{DynamicResource ButtonStyle0}" Content="Отмена" HorizontalAlignment="Left" Height="48" Width="220" Margin="20 10 0 0" Click="Cancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
