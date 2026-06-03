@@ -34,7 +34,7 @@
             </StackPanel>
         </Grid>
         <Grid Grid.Column="1" Grid.Row="1">
-            <ListBox x:Name="menuList" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox x:Name="menuList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="0 60 0 0">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel Orientation="Horizontal" ItemWidth="320" ItemHeight="440"/>
@@ -61,6 +61,78 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+            <!-- Фильтры и поиск -->
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="0" Orientation="Horizontal" Margin="10">
+                <!-- Поиск -->
+                <TextBox x:Name="SearchTextBox" Width="300" Height="40" Margin="0 0 10 0" 
+         VerticalContentAlignment="Center" FontSize="16"
+         TextChanged="SearchTextBox_TextChanged"
+         Foreground="White" 
+         Background="#333333" 
+         BorderBrush="#9050FF" BorderThickness="1,1,1,2" 
+         Padding="10 0">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                                            <ScrollViewer x:Name="PART_ContentHost" Margin="5,2"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <!-- Кнопки сортировки -->
+                <ComboBox x:Name="SortComboBox" Width="180" Height="40" Margin="0 0 10 0" 
+          VerticalContentAlignment="Center" FontSize="14"
+          Foreground="White" Background="#333333" BorderBrush="#9050FF" BorderThickness="1"
+          SelectionChanged="SortComboBox_SelectionChanged">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Background" Value="#333333"/>
+                            <Setter Property="BorderBrush" Value="#9050FF"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ComboBoxItem">
+                                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="10,8">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#9050FF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                    <ComboBoxItem Content="По умолчанию" Tag="default"/>
+                    <ComboBoxItem Content="А → Я" Tag="name_asc"/>
+                    <ComboBoxItem Content="Я → А" Tag="name_desc"/>
+                    <ComboBoxItem Content="Цена ↑" Tag="price_asc"/>
+                    <ComboBoxItem Content="Цена ↓" Tag="price_desc"/>
+                </ComboBox>
+
+                <!-- Фильтры -->
+                <Button x:Name="FoodFilterButton" Content="Еда" Height="40" Width="120" Margin="0 0 5 0"
+        Style="{DynamicResource ButtonStyle0}" Click="FoodFilter_Click"/>
+                <Button x:Name="DrinkFilterButton" Content="Напитки" Height="40" Width="120" Margin="0 0 5 0"
+        Style="{DynamicResource ButtonStyle0}" Click="DrinkFilter_Click"/>
+                <Button x:Name="AllFilterButton" Content="Все" Height="40" Width="120"
+        Style="{DynamicResource ButtonStyle0}" Click="AllFilterButton_Click"/>
+            </StackPanel>
         </Grid>
     </Grid>
 </Window>

@@ -26,6 +26,7 @@ namespace ZAP.Templates
         {
             InitializeComponent();
             LoadOrders();
+            ApplyRole();
         }
 
         private void LoadOrders()
@@ -44,6 +45,21 @@ namespace ZAP.Templates
                 .ToList();
 
             ordersList.ItemsSource = orders;
+        }
+
+        private void ApplyRole()
+        {
+            bool isAdmin = Session.CurrentUser?.role == "admin";
+
+            UsersManagementButton.Visibility =
+                isAdmin ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void Users_Click(object sender, RoutedEventArgs e)
+        {
+            UsersList users = new UsersList();
+            users.Show();
+            this.Close();
         }
 
         private void FinishOrder_Click(object sender, RoutedEventArgs e)

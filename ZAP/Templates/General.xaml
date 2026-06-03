@@ -33,7 +33,7 @@
                 <Button Style="{DynamicResource ButtonStyle0}" Content="Клиенты" Height="48" Margin="2 10 2 0" Click="Clients"/>
             </StackPanel>
             <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" Margin="2 0 2 10">
-                <Button Style="{DynamicResource ButtonStyle0}" Content="Упр. пользователями" Height="48" Visibility="Collapsed"/>
+                <Button x:Name="UsersManagementButton" Style="{DynamicResource ButtonStyle0}" Content="Упр. пользователями" Height="48" Visibility="Collapsed" Click="Users_Click"/>
             </StackPanel>
         </Grid>
         <Grid Grid.Column="1" Grid.Row="1">
